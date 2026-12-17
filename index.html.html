@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zombie Hero: Advanced - Discord</title>
+<style>
+body{margin:0;padding:12px;background:#0b0b0f radial-gradient(ellipse at top,#3a0d12,#0b0b0f 70%) no-repeat fixed;color:#eee;font:13px Verdana,sans-serif}
+.card{max-width:640px;margin:0 auto 10px;border:1px solid #3a2226;border-top:4px solid #e5383b;background:#141419;padding:14px}
+.tag{color:#e5383b;letter-spacing:4px;font-size:11px}
+h1{margin:4px 0 12px;font-size:23px}
+table{width:100%}td{vertical-align:middle}
+.link{display:block;width:95%;background:#1d1d26;border:1px solid #5865f2;color:#aab4ff;font:bold 17px Verdana;padding:9px;margin:10px 0}
+button{background:#5865f2;color:#fff;border:0;padding:9px 18px;font-weight:bold;cursor:pointer}
+.dim{color:#8b8b96}
+.m{display:inline-block;width:47%;padding:4px 1%;white-space:nowrap;overflow:hidden}
+.m img{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+</style></head><body>
+<div class="card"><div class="tag">SURVIVE TOGETHER</div><h1>ZOMBIE HERO: ADVANCED</h1>
+<table><tr><td width="200"><svg width="180" height="180" viewBox="-3 -3 31 31" shape-rendering="crispEdges" style="background:#fff;border:3px solid #e5383b"><path stroke="#000" d="M0 0.5h7m1 0h1m3 0h1m3 0h1m1 0h7m-25 1h1m5 0h1m2 0h5m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h4m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h5m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m1 0h1m2 0h2m-17 1h4m2 0h1m1 0h1m1 0h1m1 0h6m2 0h3m1 0h1m-25 1h2m1 0h3m1 0h2m1 0h1m3 0h1m4 0h1m3 0h1m-24 1h2m1 0h2m1 0h1m2 0h6m2 0h2m1 0h1m-21 1h1m1 0h2m1 0h1m2 0h7m2 0h1m3 0h2m-23 1h1m5 0h5m1 0h4m1 0h2m1 0h1m1 0h3m-22 1h1m1 0h1m1 0h1m4 0h2m1 0h2m1 0h3m3 0h1m-24 1h1m2 0h3m2 0h1m2 0h1m3 0h1m3 0h1m1 0h2m-24 1h1m2 0h3m1 0h1m1 0h3m5 0h1m1 0h2m3 0h1m-22 1h1m1 0h2m2 0h1m1 0h1m4 0h9m-17 1h1m2 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-25 1h7m5 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-25 1h1m5 0h1m2 0h1m1 0h2m2 0h2m3 0h1m-21 1h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h6m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h5m1 0h1m1 0h2m-24 1h1m5 0h1m1 0h1m1 0h5m5 0h1m1 0h1m-23 1h7m1 0h3m2 0h2m2 0h1m1 0h6"/></svg></td><td>
+<div>Reports, news, live server status and teammates.</div>
+<input class="link" id="l" value="https://discord.gg/SzKywDggWe" readonly onclick="this.select()">
+<button id="b">COPY LINK</button>
+<p class="dim">Scan the code with your phone, or copy the link into your browser. The game window cannot open Discord by itself.</p>
+</td></tr></table></div>
+<div class="card" id="on" style="display:none"><div class="tag" id="c"></div><div id="list"></div></div>
+<script>
+var GUILD_ID = "1171936873980117072"; // Discord: Server Settings > Widget > Enable, then paste the Server ID here
+document.getElementById("b").onclick = function () {
+  document.getElementById("l").select();
+  try { if (document.execCommand("copy")) this.innerHTML = "COPIED"; } catch (e) {}
+};
+if (GUILD_ID) {
+  var x = new XMLHttpRequest();
+  x.open("GET", "https://discord.com/api/guilds/" + GUILD_ID + "/widget.json");
+  x.onload = function () {
+    if (x.status !== 200) return;
+    var d = JSON.parse(x.responseText), list = document.getElementById("list");
+    document.getElementById("c").appendChild(document.createTextNode(d.presence_count + " ONLINE NOW"));
+    d.members.slice(0, 12).forEach(function (m) {
+      var row = document.createElement("div"), img = document.createElement("img");
+      row.className = "m"; img.src = m.avatar_url;
+      row.appendChild(img); row.appendChild(document.createTextNode(m.username));
+      list.appendChild(row);
+    });
+    document.getElementById("on").style.display = "block";
+  };
+  x.send();
+}
+</script></body></html>
